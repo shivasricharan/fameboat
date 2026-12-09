@@ -1,5 +1,8 @@
-import { FREQUENCY, INTENT, INTERESTS, NEXT_STEP, ROLES, USEFULNESS, WORKAROUND, cleanReferral, oneOf, values } from './options'
-import { KNOWN_TOOLS } from '../analytics/events'
+import { FREQUENCY, INTENT, INTERESTS, NEXT_STEP, ROLES, USEFULNESS, WORKAROUND, oneOf, values } from './options'
+import { PRICING_TOOL_ID } from '../pricing/types'
+
+// Tools that currently accept feedback.
+const KNOWN_TOOLS: string[] = [PRICING_TOOL_ID]
 
 export interface FeedbackRecord {
   tool: string
@@ -12,8 +15,6 @@ export interface FeedbackRecord {
   nextStep: string
   improvement: string
   interests: string[]
-  referral: string
-  sessionType: string
   futureTesting: boolean
   email: string
 }
@@ -43,14 +44,13 @@ export function validateFeedback(body: unknown): { ok: true; record: FeedbackRec
   const email = text(b.email, 150)
   if (email && !futureTesting) return { ok: false, error: 'An email address is only kept when you opt in to future testing.' }
   if (futureTesting && email && !emailPattern.test(email)) return { ok: false, error: 'Enter a valid email address, or untick future testing.' }
-  const sessionType = b.sessionType === 'example' || b.sessionType === 'real' ? b.sessionType : ''
 
   return {
     ok: true,
     record: {
       tool, toolVersion, usefulness,
       role: role as string, frequency: frequency as string, intent: intent as string, workaround: workaround as string, nextStep: nextStep as string,
-      improvement: text(b.improvement, 1000), interests, referral: cleanReferral(b.referral) ?? '', sessionType, futureTesting: futureTesting && Boolean(email), email: futureTesting ? email : '',
+      improvement: text(b.improvement, 1000), interests, futureTesting: futureTesting && Boolean(email), email: futureTesting ? email : '',
     },
   }
 }

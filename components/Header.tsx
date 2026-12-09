@@ -8,6 +8,7 @@ const links = [
   ['What you get', '/#output'],
   ['FAQ', '/#faq'],
   ['Proof Lab', '/proof-lab'],
+  ['Tools', '/tools'],
 ]
 
 export default function Header() {

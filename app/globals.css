@@ -68,6 +68,7 @@ img{display:block;max-width:100%}
 .lab{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding-block:48px}
 .lab h2{font-size:1.35rem}.lab p{color:var(--soft);max-width:40em;margin-top:6px}
 
+.tools-entry{padding-bottom:48px;color:var(--soft);font-size:.95rem;margin-top:-20px}
 .price{font:600 clamp(2.6rem,5vw,3.6rem)/1.1 var(--font-display),sans-serif;color:var(--yellow);margin:24px 0}
 .price span{display:block;font:400 1rem var(--font-body),sans-serif;color:var(--paper)}
 .included{margin:8px 0 24px}.included li{border-color:#2D4066}

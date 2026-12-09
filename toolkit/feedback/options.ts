@@ -1,4 +1,4 @@
-// One source of truth for feedback answers. The form, the API route and analytics all use these lists.
+// One source of truth for feedback answers. The form and the API route both use these lists.
 export interface Option { value: string; label: string }
 
 export const USEFULNESS: Option[] = [
@@ -37,12 +37,6 @@ export const INTERESTS: Option[] = [
   { value: 'spreadsheet_import', label: 'Spreadsheet imports' }, { value: 'team_collaboration', label: 'Team collaboration' },
   { value: 'customisation', label: 'Business-specific customisation' }, { value: 'integrations', label: 'Automated data integrations' },
 ]
-
-export const REFERRAL_TAGS = ['marketing-pilot', 'agency-pilot', 'media-pilot', 'linkedin', 'whatsapp', 'youtube'] as const
-export type ReferralTag = (typeof REFERRAL_TAGS)[number]
-/** Returns a known tag, otherwise null. Anything else (names, emails, numbers) is discarded. */
-export const cleanReferral = (v: unknown): ReferralTag | null =>
-  typeof v === 'string' && (REFERRAL_TAGS as readonly string[]).includes(v.trim().toLowerCase()) ? (v.trim().toLowerCase() as ReferralTag) : null
 
 export const values = (o: Option[]) => o.map((x) => x.value)
 export const oneOf = (o: Option[], v: unknown): string | null => (typeof v === 'string' && values(o).includes(v) ? v : null)

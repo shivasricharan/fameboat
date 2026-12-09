@@ -30,13 +30,12 @@ describe('feedback validation', () => {
     const r = validateFeedback({ ...ok, futureTesting: true })
     expect(r.ok && r.record.futureTesting).toBe(false)
   })
-  it('limits text, removes control characters, drops bad referral tags and interests', () => {
-    const r = validateFeedback({ ...ok, improvement: `x\u0000${'y'.repeat(2000)}`, referral: 'someone@x.com', interests: ['client_reports', 'client_reports', 'bogus'] })
+  it('limits text, removes control characters, drops unknown interests', () => {
+    const r = validateFeedback({ ...ok, improvement: `x\u0000${'y'.repeat(2000)}`, interests: ['client_reports', 'client_reports', 'bogus'] })
     expect(r.ok).toBe(true)
     if (r.ok) {
       expect(r.record.improvement.length).toBe(1000)
       expect(r.record.improvement).not.toContain('\u0000')
-      expect(r.record.referral).toBe('')
       expect(r.record.interests).toEqual(['client_reports'])
     }
   })

@@ -112,7 +112,7 @@ function testEmail() {
 // One-time setup: Project Settings > Script properties > add FEEDBACK_SECRET (a long random string).
 // Use the same value in Netlify as FEEDBACK_SECRET. Then run setupFeedback() once.
 
-const FEEDBACK_HEADERS = ['Submitted (IST)', 'Feedback ID', 'Tool', 'Tool version', 'Useful?', 'Role', 'Decision frequency', 'What brought them', 'Current method', 'Next step', 'What would help', 'Future capability interest', 'Referral tag', 'Session type', 'Opted in to testing']
+const FEEDBACK_HEADERS = ['Submitted (IST)', 'Feedback ID', 'Tool', 'Tool version', 'Useful?', 'Role', 'Decision frequency', 'What brought them', 'Current method', 'Next step', 'What would help', 'Future capability interest', 'Opted in to testing']
 const CONTACT_HEADERS = ['Submitted (IST)', 'Feedback ID', 'Email']
 
 function setupFeedback() {
@@ -150,7 +150,7 @@ function handleFeedback(data) {
     ensureSheet(ss, 'Feedback', FEEDBACK_HEADERS).appendRow([
       when, id, data.tool || '', data.toolVersion || '', data.usefulness || '', data.role || '', data.frequency || '',
       data.intent || '', data.workaround || '', data.nextStep || '', data.improvement || '', data.interests || '',
-      data.referral || '', data.sessionType || '', data.futureTesting ? 'yes' : 'no',
+      data.futureTesting ? 'yes' : 'no',
     ])
     if (data.futureTesting && data.email) ensureSheet(ss, 'Feedback Contacts', CONTACT_HEADERS).appendRow([when, id, data.email])
     cache.put('fb_' + id, '1', 21600)

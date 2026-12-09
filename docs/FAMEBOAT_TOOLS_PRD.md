@@ -744,133 +744,30 @@ Do not expose feedback records publicly.
 
 Validate and sanitise submitted information and implement appropriate spam protection.
 
-## 14. Product analytics
+## 14. Product discovery without analytics (revised 9 December 2026)
 
-Use PostHog for product discovery analytics if appropriate.
+**This section replaces the original "Product analytics" section. Fameboat Tools uses no analytics of any kind.**
 
-The founder already uses PostHog for another product, Rupiq.
+Not permitted: PostHog or any other analytics platform (including Google Analytics, Microsoft Clarity or Plausible); analytics SDKs or environment variables; behavioural tracking; anonymous visitor identification; device fingerprinting; session recording; analytics dashboards; analytics cookies; an analytics consent banner (unless another implemented feature independently requires consent).
 
-Fameboat must have its own separate analytics project and configuration. Do not mix Fameboat and Rupiq user data.
+All calculations, comparisons, scenario simulations and exports happen locally in the browser. Calculation inputs and results are never transmitted to any service.
 
-Use environment variables for configuration.
+Product discovery relies only on information users explicitly choose to submit, plus direct conversations:
 
-Do not hardcode secret credentials.
+- Voluntary feedback, including decision usefulness
+- Self-reported usage intent
+- Professional role
+- Decision frequency
+- Existing workarounds
+- What users needed to do after the results
+- Requested improvements
+- Future capability interest
+- Direct customer conversations
+- Optional participation in future product testing
 
-### Events
+Feedback is optional, dismissible and never restricts access to results. It is stored through the approved Google Sheets and Apps Script mechanism (separate Feedback tab, separate contacts tab, server-side shared secret, no automatic emails).
 
-Implement a documented event taxonomy:
-
-- `tools_directory_viewed`
-- `tool_opened`
-- `tool_started`
-- `tool_calculation_completed`
-- `tool_example_loaded`
-- `tool_scenario_explored`
-- `tool_results_copied`
-- `tool_results_exported`
-- `tool_reset`
-- `tool_feedback_prompt_viewed`
-- `tool_feedback_dismissed`
-- `tool_feedback_submitted`
-- `tool_advanced_feature_interest`
-- `pilot_contact_opt_in`
-
-Define when each event fires.
-
-Avoid firing completion events on every keystroke or recalculation.
-
-Distinguish initial successful calculation from subsequent scenario exploration.
-
-### Allowed event properties
-
-- Tool ID
-- Tool version
-- Referral source
-- Device category
-- Optional role category
-- Optional decision frequency
-- Completion status
-- Feedback rating
-- Example versus real-input session
-- Advanced feature interest category
-
-Sanitise referral parameters and URLs to prevent accidental capture of personal information.
-
-### Prohibited analytics data
-
-Never transmit:
-
-- Revenue figures
-- Marketing budgets
-- Client names
-- Project names
-- Project quotations
-- Profitability figures
-- Raw calculation inputs
-- Raw calculation results
-- Email addresses
-- Open-text feedback
-- Personal or confidential business information
-
-Disable sensitive autocapture.
-
-Disable session replay on tool and feedback pages during this pilot.
-
-Ensure error monitoring does not inadvertently capture sensitive information.
-
-Use privacy-respecting anonymous visitor identification where permitted.
-
-Do not use device fingerprinting.
-
-Do not claim that browser-based anonymous identification reliably identifies the same person across different browsers or devices.
-
-Implement appropriate analytics disclosure and consent controls.
-
-### Pilot referral tracking
-
-Support non-personal referral tags for different recruitment channels.
-
-For example:
-
-- `?ref=marketing-pilot`
-- `?ref=agency-pilot`
-- `?ref=media-pilot`
-- `?ref=linkedin`
-- `?ref=whatsapp`
-- `?ref=youtube`
-
-Do not use names, email addresses or phone numbers in referral tags.
-
-### Analytics dashboard specification
-
-Document how to create a PostHog dashboard called:
-
-**Fameboat Tools — Pilot V1**
-
-Include:
-
-- Unique visitors by tool
-- Tool-start rate
-- Calculation completion rate
-- Scenario exploration rate
-- Results export rate
-- Feedback response rate
-- Decision usefulness rating
-- Audience role distribution
-- Decision frequency distribution
-- Returning users
-- Cross-tool usage
-- Advanced feature interest
-- Acquisition source
-- Seven-day and thirty-day retention where meaningful
-
-Clearly define metric denominators.
-
-Exclude illustrative-example-only sessions from real-use metrics where appropriate.
-
-Recognise that a useful monthly decision tool may have different retention characteristics from a daily utility.
-
-If dashboard creation requires account access, provide configuration instructions instead of claiming it has been created.
+The tools do not measure unique visitors, tool starts, completion rates, scenario or export rates, behavioural funnels, cross-tool usage or retention, and must not claim to.
 
 ## 15. Future monetisation discovery
 
@@ -1017,7 +914,6 @@ Create reusable components for:
 - Charts
 - Insight panels
 - Feedback
-- Analytics
 - Export and print layouts
 
 Separate:
@@ -1027,7 +923,6 @@ Separate:
 - Formatting
 - Insight rules
 - Presentation components
-- Analytics
 - Feedback infrastructure
 
 Keep each tool modular so it can evolve independently.
@@ -1056,7 +951,7 @@ Do not persist sensitive inputs by default.
 
 Do not store sensitive values in URLs.
 
-Do not include calculation inputs in analytics, error logs or session replay.
+Do not include calculation inputs in error logs. There is no analytics.
 
 If local saving is introduced later, it must be optional, transparent and explicitly approved.
 
@@ -1080,7 +975,7 @@ Reuse existing dependencies.
 
 Do not introduce paid APIs, subscriptions or infrastructure without approval.
 
-Document all expected recurring costs, including potential analytics and feedback storage costs.
+Document all expected recurring costs, including feedback storage costs.
 
 ## 18. SEO and discoverability
 
@@ -1144,8 +1039,7 @@ Test:
 - Mobile responsiveness
 - Desktop responsiveness
 - Feedback submission
-- Analytics event accuracy
-- Analytics privacy
+- Privacy: no calculation data leaves the browser
 - Existing website functionality
 
 Display unavailable metrics as "Not available", not zero.
@@ -1256,42 +1150,30 @@ The complete pilot is ready only when:
 - Insights are meaningful and appropriately qualified.
 - Scenario exploration works.
 - Feedback collection works or is explicitly identified as pending.
-- Analytics are verifiable and privacy-conscious.
+- No analytics, tracking or third-party scripts are present, and calculation data never leaves the browser.
 - Mobile and desktop experiences work.
 - Accessibility requirements are addressed.
 - No unapproved recurring costs have been introduced.
 - Documentation is complete.
 
-## 20. Pilot measurement framework
+## 20. Pilot measurement framework (revised 9 December 2026)
 
-The initial pilot will target approximately 50 relevant professionals over 30 days.
+The pilot targets approximately 50 relevant professionals from the founder's network over 30 days. These are experimental targets, not benchmarks.
 
-These are experimental targets, not industry benchmarks or established product-market fit criteria.
+Because there is no analytics, the pilot is judged only on evidence people choose to give us:
 
-Initial learning targets:
+- Number of feedback responses received (target: 20 meaningful responses)
+- Share of respondents answering "Yes" or "Partially" to "Did this tool help you make a better decision?" (reported with the number of respondents, never as a population rate)
+- Roles and decision frequency reported by respondents
+- Existing workarounds respondents say they use
+- Requested improvements
+- Future capability interest ticked
+- Number of direct customer conversations (target: 10)
+- Number of people who opt in to future testing
 
-- 50 relevant pilot users
-- 60% or more completing a calculation
-- 70% or more of feedback respondents reporting positive decision-making value
-- 30% exploring scenarios
-- 20% returning within 30 days
-- 20 meaningful feedback responses
-- 10 direct customer conversations
-- 10 users expressing interest in advanced capabilities
+Do not report or imply: unique visitors, calculation completion rates, scenario or export rates, behavioural funnels or retention. The infrastructure to measure them does not exist. Feedback respondents are a self-selected, small sample from the founder's network. Do not confuse friendly feedback with willingness to pay, or interest with value.
 
-Interpret results carefully because the initial sample will be small and recruited primarily through the founder's network.
-
-Do not confuse friendly feedback with willingness to pay.
-
-Do not confuse website visits with product value.
-
-Our long-term north-star metric is:
-
-**Number of real decisions successfully supported by Fameboat.**
-
-During the pilot, calculation completions and self-reported usefulness are proxies, not proof of improved real-world outcomes.
-
-Document how we can eventually measure whether users acted on insights and achieved better outcomes.
+The long-term north-star remains the number of real decisions successfully supported by Fameboat. During the pilot, self-reported usefulness and conversations are proxies, not proof. Outcomes could eventually be learned by asking consenting testers, in follow-up conversations, what they did after using a tool.
 
 ## 21. Documentation
 
@@ -1302,7 +1184,7 @@ Proposed documents:
 - `docs/FAMEBOAT_TOOLS_PRD.md`
 - `docs/FAMEBOAT_TOOLS_ARCHITECTURE.md`
 - `docs/FAMEBOAT_TOOLS_CALCULATIONS.md`
-- `docs/FAMEBOAT_TOOLS_ANALYTICS.md`
+- `docs/FAMEBOAT_TOOLS_FEEDBACK.md`
 - `docs/FAMEBOAT_TOOLS_TESTING.md`
 - `docs/FAMEBOAT_TOOLS_PILOT.md`
 
@@ -1315,7 +1197,7 @@ Documentation should include:
 - Calculation formulas
 - Assumptions and limitations
 - Architecture
-- Analytics event definitions
+- Feedback data structure and retention
 - Privacy decisions
 - Feedback implementation
 - Testing instructions
@@ -1414,18 +1296,15 @@ Reuse the approved architecture and design patterns.
 
 Test each tool independently.
 
-### Phase 3 — Product discovery infrastructure
+### Phase 3 — Feedback infrastructure (revised)
 
 Implement:
 
-- Approved PostHog integration
-- Privacy-conscious event tracking
-- Feedback collection
-- Pilot referral tracking
-- Advanced feature interest collection
-- Analytics dashboard configuration instructions
+- Feedback collection through Google Sheets and Apps Script
+- Advanced feature interest collection (inside the feedback form)
+- Feedback retention and deletion instructions
 
-Request approval for any external account or service requirements.
+No analytics, tracking, referral tracking or dashboards.
 
 ### Phase 4 — Quality assurance
 
@@ -1453,7 +1332,7 @@ Provide:
 - Implementation summary
 - List of completed routes
 - Test results
-- Analytics configuration
+- Feedback backend configuration
 - Feedback storage details
 - Required environment variables
 - Expected operating costs
@@ -1486,7 +1365,7 @@ The strongest opportunity may be one tool evolving into a deeper product.
 3. Deliver complete basic value for free during the pilot.
 4. Collect only necessary information.
 5. Protect sensitive personal and business data.
-6. Never fabricate analytics, feedback or test results.
+6. Never fabricate feedback or test results.
 7. Use deterministic calculations.
 8. Do not introduce paid infrastructure without approval.
 9. Do not deploy to production without approval.
@@ -1538,6 +1417,8 @@ Present your findings and implementation plan, then wait for my approval.
 
 # Addendum: Phase 0 approval decisions (9 December 2026)
 
+> **Revision (9 December 2026, later the same day): all analytics were removed.** Wherever this addendum mentions PostHog, analytics, consent banners, referral tags, event properties, returning visitors, retention or analytics dashboards, that item is superseded by section 14 and section 20 above. Items marked "Superseded" below are kept only as a record.
+
 The founder approved Phase 1 with the decisions below. Where they differ from the spec above, this addendum wins.
 
 ### 1. Decisions on your 10 questions
@@ -1546,9 +1427,9 @@ The founder approved Phase 1 with the decisions below. Where they differ from th
 
 2. **Homepage entry point:** Approved for both the header navigation and a subtle homepage entry below the Proof Lab note. Preserve Fameboat's existing positioning and primary service proposition.
 
-3. **Privacy page:** Approved. Update it to accurately reflect the new analytics, feedback collection, consent mechanism, third-party services and data-handling practices. Do not claim legal compliance that has not been independently verified.
+3. **Privacy page:** Approved. Update it only to accurately reflect feedback collection, storage and data-handling practices (analytics and consent were later removed). Do not claim legal compliance that has not been independently verified.
 
-4. **Consent model:** Approved for opt-in analytics consent. Keep it minimal and unobtrusive. Provide equally accessible accept and decline options. Allow users to change their preference later. All calculators and feedback functionality must remain usable even when analytics consent is declined.
+~~Superseded~~ 4. **Consent model:** Approved for opt-in analytics consent. Keep it minimal and unobtrusive. Provide equally accessible accept and decline options. Allow users to change their preference later. All calculators and feedback functionality must remain usable even when analytics consent is declined.
 
 5. **Feedback backend:** Approved. Reuse Google Apps Script with a separate Feedback sheet tab, server-side shared secret, input validation, spam protection and no automatic feedback emails. Ensure that existing contact form functionality remains unaffected. Do not expose secrets or personal information in client-side code.
 
@@ -1556,7 +1437,7 @@ The founder approved Phase 1 with the decisions below. Where they differ from th
 
 7. **Scenario defaults:** Approve ±20% as an initial illustrative assumption where appropriate. However, do not blindly apply the same adjustment to every metric. Respect valid percentage ranges, cost direction, conversion direction and realistic calculation constraints. All assumptions must be editable and clearly labelled as illustrative, not industry benchmarks.
 
-8. **PostHog region:** Use EU Cloud for the separate Fameboat project. Document any data residency, international data transfer and configuration considerations. I will create the project and provide the appropriate public project key when required.
+~~Superseded~~ 8. **PostHog region:** Use EU Cloud for the separate Fameboat project. Document any data residency, international data transfer and configuration considerations. I will create the project and provide the appropriate public project key when required.
 
 9. **Existing technical debt:** Approved. Fix the outdated WhatsApp wording and remove the phone number from hidden metadata and structured data. Handle this as a separate, small, reviewable change. Do not introduce unrelated changes or deploy automatically.
 
@@ -1599,9 +1480,9 @@ We want to understand real-world decisions, recurring problems, existing workaro
 
 Therefore, product learning is a core architectural requirement.
 
-Prepare the analytics and feedback architecture during Phase 1, even if external configuration is completed later.
+Prepare the feedback architecture during Phase 1, even if external configuration is completed later.
 
-Ensure analytics and feedback are operational before inviting external pilot participants.
+Ensure feedback is operational before inviting external pilot participants.
 
 ### 4. Additional feedback questions
 
@@ -1644,9 +1525,9 @@ The purpose is to understand the workflow surrounding the calculator, not just s
 
 Keep only the primary usefulness question necessary for submitting basic feedback. All other questions must remain optional.
 
-Do not send open-text responses or personal contact details to PostHog.
+Open-text responses and contact details are stored only in the feedback sheet.
 
-### 5. Analytics refinements
+### 5. Analytics refinements (SUPERSEDED: no analytics)
 
 Distinguish between:
 
@@ -1754,7 +1635,7 @@ Phase 1 deliverables:
 8. Interactive scenario exploration.
 9. Copy, CSV and print functionality where appropriate.
 10. Optional feedback interface and supporting architecture.
-11. Privacy-conscious analytics architecture.
+11. ~~Privacy-conscious analytics architecture.~~ Superseded: no analytics.
 12. Automated calculation tests.
 13. Responsive desktop and mobile experience.
 14. Preview environment or local preview instructions.
@@ -1778,7 +1659,7 @@ After completing Phase 1, provide:
 - Privacy and security findings
 - Dependencies added
 - Expected operating costs
-- Analytics configuration requirements
+- Feedback backend configuration requirements
 - Feedback backend configuration requirements
 - Known limitations
 - Decisions requiring my approval

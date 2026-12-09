@@ -259,3 +259,32 @@ describe('exports', () => {
     expect(t).toContain('hypothetical')
   })
 })
+
+import { describeScenario, parseScenarioForm, EMPTY_SCENARIO_FORM, SCENARIO_PRESETS } from './scenario'
+
+describe('scenario form parsing', () => {
+  it('treats blank as no change', () => {
+    const { scenario, errors } = parseScenarioForm(EMPTY_SCENARIO_FORM)
+    expect(scenario).toEqual(NO_SCENARIO)
+    expect(errors).toEqual({})
+  })
+  it('rejects negative, non-numeric and out-of-range values', () => {
+    expect(parseScenarioForm({ ...EMPTY_SCENARIO_FORM, clientDiscountPct: '-5' }).errors.clientDiscountPct).toBeTruthy()
+    expect(parseScenarioForm({ ...EMPTY_SCENARIO_FORM, clientDiscountPct: '101' }).errors.clientDiscountPct).toBeTruthy()
+    expect(parseScenarioForm({ ...EMPTY_SCENARIO_FORM, vendorIncreasePct: 'lots' }).errors.vendorIncreasePct).toBeTruthy()
+    expect(parseScenarioForm({ ...EMPTY_SCENARIO_FORM, roleHours: { a: '-1' } }).errors['role.a']).toBeTruthy()
+  })
+  it('accepts a 100% discount (a free project) and describes the scenario', () => {
+    const { scenario, errors } = parseScenarioForm({ ...EMPTY_SCENARIO_FORM, clientDiscountPct: '100', hoursIncreasePct: '20' })
+    expect(errors).toEqual({})
+    expect(describeScenario(scenario)).toEqual(['Hours on every role +20%', 'Client discount 100% off the price'])
+  })
+  it('every preset moves cost or price in a realistic direction and stays in range', () => {
+    for (const p of SCENARIO_PRESETS) {
+      const { errors, scenario } = parseScenarioForm({ ...EMPTY_SCENARIO_FORM, ...p.apply })
+      expect(errors).toEqual({})
+      expect(scenario.hoursIncreasePct).toBeGreaterThanOrEqual(0)
+      expect(scenario.clientDiscountPct).toBeLessThan(100)
+    }
+  })
+})

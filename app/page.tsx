@@ -109,6 +109,7 @@ export default function Home() {
           </div>
           <Link className="btn outline" href="/proof-lab">Open Proof Lab</Link>
         </aside>
+        <p className="wrap tools-entry">Also free: <Link href="/tools">Fameboat Tools</Link>, practical calculators for marketing, media and business decisions.</p>
 
         <section className="band navy" id="audit" aria-labelledby="audit-title">
           <div className="wrap split">

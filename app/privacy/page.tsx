@@ -20,10 +20,15 @@ export default function Privacy() {
         <h2>Proof Lab</h2>
         <p>What you type into the Proof Lab is processed in your browser. It is not sent to us or saved.</p>
         <h2>Tracking</h2>
-        <p>This website’s code does not set advertising or analytics cookies. The hosting provider may keep standard server logs.</p>
+        <p>This website’s code does not set advertising or analytics cookies and does not use analytics services. The hosting provider may keep standard server logs.</p>
+        <h2 id="tools">Fameboat Tools</h2>
+        <p><b>Your calculations stay in your browser.</b> The figures you enter and the results you see are not sent to us or to any other service, and they are not saved. Refreshing or closing the page clears them. Copying, CSV download and printing all happen on your device.</p>
+        <p><b>Feedback is optional.</b> After a calculation you can choose to send feedback. Nothing is sent unless you press “Send feedback”, and your results never depend on it. We receive only what you choose to submit: your answers to the questions, any text you write, and the name and version of the tool. Please do not type client names, figures or other confidential details in the text box.</p>
+        <p>Feedback is sent through this website’s server to Google Apps Script and stored in a Google Sheet that only we can open. Your browser remembers only that you dismissed the feedback prompt, for the current browser session.</p>
+        <p>If you tick the box for future product testing and give an email address, the address is stored on a separate sheet from your answers. It is used only to invite you to test, and is not shared. We delete these addresses when pilot testing ends or when you ask, whichever is earlier. Feedback answers, which contain no contact details, may be kept to guide what we build.</p>
         <h2>Your choices</h2>
-        <p>To see, correct or delete what you have sent, email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
-        <p>Last updated: 27 November 2026.</p>
+        <p>To see, correct or delete what you have sent, including feedback or a testing email address, email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+        <p>Last updated: 9 December 2026.</p>
       </main>
       <Footer />
     </>

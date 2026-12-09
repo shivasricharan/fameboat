@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
         type: 'feedback', secret, feedbackId: crypto.randomUUID(),
         tool: r.tool, toolVersion: r.toolVersion, usefulness: r.usefulness, role: r.role, frequency: r.frequency,
         intent: r.intent, workaround: r.workaround, nextStep: r.nextStep, improvement: safe(r.improvement),
-        interests: r.interests.join('; '), referral: r.referral, sessionType: r.sessionType, futureTesting: r.futureTesting, email: safe(r.email),
+        interests: r.interests.join('; '), futureTesting: r.futureTesting, email: safe(r.email),
       }),
       cache: 'no-store',
       signal: AbortSignal.timeout(9000),
