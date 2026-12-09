@@ -10,3 +10,6 @@ Questions to ask in conversations: what decision were you making, how often, wha
 
 ## Preview
 Branch: `fameboat-tools-v1`. In Netlify: Site configuration > Build & deploy > Branches and deploy previews > enable Branch deploys for `fameboat-tools-v1` (or "All branches"). The preview URL is `fameboat-tools-v1--<site-name>.netlify.app`. Add `FEEDBACK_SECRET` for the preview context, or feedback shows an error there. Local: `npm ci && npm run dev`, open `/tools`.
+
+## Phase 2 (all five tools)
+Branch `fameboat-tools-v2` (includes everything in v1). The five tools are five separate hypotheses. Feedback records the tool id, so usefulness can be read per tool without any tracking. Treat a tool with very little feedback as untested, not as unwanted.

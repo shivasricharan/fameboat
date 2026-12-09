@@ -76,3 +76,16 @@ export function TextField({ label, value, onChange, optional, placeholder, maxLe
     </div>
   )
 }
+
+export function SelectField({ label, value, onChange, options, optional, placeholder = 'Not stated' }: { label: string; value: string; onChange: (v: string) => void; options: readonly { value: string; label: string }[]; optional?: boolean; placeholder?: string }) {
+  const id = useId()
+  return (
+    <div className="t-field">
+      <div className="t-label"><label htmlFor={id}>{label}{optional && <small> optional</small>}</label></div>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">{placeholder}</option>
+        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+  )
+}

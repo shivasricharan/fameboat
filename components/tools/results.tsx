@@ -60,3 +60,24 @@ export function StackedBar({ segments, currency, title }: { segments: Segment[];
     </figure>
   )
 }
+
+/** Horizontal bars with the value written beside each, so the numbers never depend on the picture. */
+export function BarCompare({ title, items, note }: { title: string; items: { key: string; label: string; value: number | null; text: string; highlight?: boolean }[]; note?: string }) {
+  const max = Math.max(...items.map((i) => (i.value !== null && i.value > 0 ? i.value : 0)), 0)
+  if (max <= 0) return null
+  return (
+    <figure className="t-bars">
+      <figcaption>{title}</figcaption>
+      <ul>
+        {items.map((i, n) => (
+          <li key={i.key}>
+            <span className="t-bar-label">{i.label}</span>
+            <span className="t-bar-track" aria-hidden="true"><span className={`t-bar-fill b${n % 3}${i.highlight ? ' hl' : ''}`} style={{ width: `${i.value !== null && i.value > 0 ? Math.max((i.value / max) * 100, 2) : 0}%` }} /></span>
+            <b className="t-bar-value">{i.text}</b>
+          </li>
+        ))}
+      </ul>
+      {note && <p className="t-hint">{note}</p>}
+    </figure>
+  )
+}

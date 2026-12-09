@@ -1,8 +1,12 @@
 import { FREQUENCY, INTENT, INTERESTS, NEXT_STEP, ROLES, USEFULNESS, WORKAROUND, oneOf, values } from './options'
+import { CAMPAIGN_TOOL_ID } from '../campaign/engine'
+import { DISCOUNT_TOOL_ID } from '../discount/engine'
+import { MARKETING_TOOL_ID } from '../marketing/engine'
+import { MEDIA_TOOL_ID } from '../media/engine'
 import { PRICING_TOOL_ID } from '../pricing/types'
 
 // Tools that currently accept feedback.
-const KNOWN_TOOLS: string[] = [PRICING_TOOL_ID]
+const KNOWN_TOOLS: string[] = [PRICING_TOOL_ID, MARKETING_TOOL_ID, CAMPAIGN_TOOL_ID, MEDIA_TOOL_ID, DISCOUNT_TOOL_ID]
 
 export interface FeedbackRecord {
   tool: string

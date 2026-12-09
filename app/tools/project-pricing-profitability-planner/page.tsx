@@ -51,7 +51,7 @@ export default function PricingPlannerPage() {
         </ul>
         <h3>Privacy</h3>
         <p>The calculation runs in your browser. The figures you enter and the results are not sent to Fameboat or to any other service. See the <Link href="/privacy#tools">privacy page</Link>.</p>
-        <p className="t-soft">More tools are in development. <Link href="/tools">See all tools</Link>.</p>
+        <p className="t-soft"><Link href="/tools">See all tools</Link>.</p>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </main>
