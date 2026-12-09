@@ -1,10 +1,11 @@
 'use client'
 
 import Link from 'next/link'
+import { CONTACT_EMAIL } from '@/lib'
 import { FormEvent, useEffect, useRef, useState } from 'react'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
-const FAILED = 'We could not confirm that your enquiry was received. Your details are still in the form, so please try again or message us on WhatsApp.'
+const FAILED = `We could not confirm that your enquiry was received. Your details are still in the form, so please try again or email ${CONTACT_EMAIL}.`
 
 export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>('idle')
@@ -65,7 +66,7 @@ export default function EnquiryForm() {
       <button className="btn" type="submit" disabled={!ready || status === 'sending'}>
         {status === 'sending' ? 'Sending…' : 'Request an audit'}
       </button>
-      <noscript><p className="error">This form needs JavaScript. Please contact us on WhatsApp using the number below.</p></noscript>
+      <noscript><p className="error">This form needs JavaScript. Please email us at the address below.</p></noscript>
     </form>
   )
 }
