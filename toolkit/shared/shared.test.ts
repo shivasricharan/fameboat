@@ -26,7 +26,7 @@ describe('ceilSafe', () => {
     expect(ceilSafe(NaN)).toBeNaN()
     expect(ceilSafe(Infinity)).toBeNaN()
   })
-  it("matches the exact result across many percentages', () => {
+  it('matches the exact result across many percentages', () => {
     for (let customers = 1; customers <= 500; customers++) {
       for (const pct of [1, 2, 3, 5, 7, 10, 12.5, 20, 25, 33, 40, 57, 80, 100]) {
         const exactNeed = (customers * 100) / pct // integer-numerator reference
