@@ -98,3 +98,10 @@ describe('formatting', () => {
     expect(formatPercent(-0.01)).toBe('0.0%')
   })
 })
+
+describe('csv number rounding', () => {
+  it('rounds to 2 decimals in the file', () => {
+    expect(csvCell(463466.6666666667)).toBe('463466.67')
+    expect(csvCell(25.000000000000007)).toBe('25')
+  })
+})

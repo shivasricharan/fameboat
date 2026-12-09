@@ -9,7 +9,8 @@ const FORMULA_START = /^[=+\-@\t\r]/
 
 export function csvCell(cell: Cell): string {
   if (cell === null) return ''
-  if (typeof cell === 'number') return Number.isFinite(cell) ? String(cell) : ''
+  // Rounded to 2 decimals for the file only; calculations are never rounded.
+  if (typeof cell === 'number') return Number.isFinite(cell) ? String(Math.round(cell * 100) / 100) : ''
   const guarded = FORMULA_START.test(cell) ? `'${cell}` : cell
   return /[",\n\r]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded
 }
