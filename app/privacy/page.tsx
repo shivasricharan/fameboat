@@ -3,7 +3,7 @@ import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import { CONTACT_EMAIL } from '@/lib'
 
-export const metadata: Metadata = { title: 'Privacy', description: 'How Fameboat handles information shared through this website.', alternates: { canonical: '/privacy' } }
+export const metadata: Metadata = { title: 'Privacy', description: 'How Fameboat handles information when you use its tools or contact us.', alternates: { canonical: '/privacy' } }
 
 export default function Privacy() {
   return (
@@ -12,13 +12,9 @@ export default function Privacy() {
       <main id="main" className="wrap prose">
         <h1>Privacy</h1>
         <h2>What we collect</h2>
-        <p>When you send an enquiry, we receive your name, business name, email address, your question, and your phone number and website if you choose to add them.</p>
-        <h2>How we use it</h2>
-        <p>We use it to reply to you, confirm fit and scope, and discuss a possible engagement. We do not sell your information.</p>
+        <p>Fameboat does not ask you to register or create an account. We collect only what you choose to send us: optional tool feedback (described below) and any email you write to us.</p>
         <h2>Who processes it</h2>
-        <p>The website is hosted on Netlify. Enquiries are passed to Google Apps Script, which stores them in a Google Sheet and sends an email notification.</p>
-        <h2>Proof Lab</h2>
-        <p>What you type into the Proof Lab is processed in your browser. It is not sent to us or saved.</p>
+        <p>The website is hosted on Netlify. Feedback is passed through this website’s server to Google Apps Script, which stores it in a Google Sheet that only we can open.</p>
         <h2>Tracking</h2>
         <p>This website’s code does not set advertising or analytics cookies and does not use analytics services. The hosting provider may keep standard server logs.</p>
         <h2 id="tools">Fameboat Tools</h2>
@@ -27,8 +23,8 @@ export default function Privacy() {
         <p>Feedback is sent through this website’s server to Google Apps Script and stored in a Google Sheet that only we can open. Your browser remembers only that you dismissed the feedback prompt, for the current browser session.</p>
         <p>If you tick the box for future product testing and give an email address, the address is stored on a separate sheet from your answers. It is used only to invite you to test, and is not shared. We delete these addresses when pilot testing ends or when you ask, whichever is earlier. Feedback answers, which contain no contact details, may be kept to guide what we build.</p>
         <h2>Your choices</h2>
-        <p>To see, correct or delete what you have sent, including feedback or a testing email address, email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
-        <p>Last updated: 9 December 2026.</p>
+        <p>To see, correct or delete what you have sent, including feedback, a testing email address or an earlier enquiry, email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+        <p>Last updated: 10 December 2026.</p>
       </main>
       <Footer />
     </>

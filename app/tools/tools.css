@@ -11,6 +11,11 @@
 .t-attrs li{padding-left:28px;position:relative;font-weight:600}
 .t-attrs li::before{content:'';position:absolute;left:4px;top:.45em;width:12px;height:7px;border-left:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:rotate(-45deg)}
 .t-list{padding-bottom:clamp(56px,8vw,104px)}
+.t-intro{padding-block:clamp(40px,6vw,72px) 8px}
+.t-h1{font-size:clamp(1.9rem,4.6vw,3rem);margin-top:14px}
+.t-group{margin-top:36px}
+.t-group h2{font-size:1.4rem;padding-bottom:10px;border-bottom:3px solid var(--yellow)}
+.t-blurb{color:var(--soft);margin:10px 0 20px}
 .t-evolving{color:var(--soft);margin:8px 0 28px;max-width:40em}
 .t-cards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .t-card{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:24px;display:grid;gap:10px;align-content:start}

@@ -8,34 +8,29 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Consolidate retired Fameboat 1.0 acquisition pages into the current audit journey.
+# Retired Fameboat 1.0 pages now lead to the product-first homepage.
 [[redirects]]
   from = "/services"
-  to = "/#audit"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/pricing"
-  to = "/#audit"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/contact"
-  to = "/#audit"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/how-we-work"
-  to = "/#how"
+  to = "/"
   status = 301
 
 [[redirects]]
   from = "/digital-credibility-sprint"
-  to = "/#audit"
-  status = 301
-
-[[redirects]]
-  from = "/about"
   to = "/"
   status = 301
 
@@ -57,6 +52,11 @@
 [[redirects]]
   from = "/case-studies/*"
   to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/proof-lab"
+  to = "/tools"
   status = 301
 
 [[redirects]]

@@ -4,11 +4,9 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 const links = [
-  ['How it works', '/#how'],
-  ['What you get', '/#output'],
-  ['FAQ', '/#faq'],
-  ['Proof Lab', '/proof-lab'],
   ['Tools', '/tools'],
+  ['About', '/#about'],
+  ['Feedback', '/#feedback'],
 ]
 
 export default function Header() {
@@ -34,7 +32,6 @@ export default function Header() {
             <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
         </nav>
-        <Link href="/#audit" className="btn small" onClick={() => setOpen(false)}>Request an audit</Link>
       </div>
     </header>
   )
